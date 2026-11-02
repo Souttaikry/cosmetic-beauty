@@ -262,7 +262,7 @@ body.shop {
 /* ---------- Sections ---------- */
 .shop-container { padding: 8px 32px 60px; max-width: 1280px; margin: 0 auto; }
 .shop-section-title {
-  font-family: var(--font-display);
+  font-family: 'Times New Roman', Times, serif;
   font-size: 24px;
   font-weight: 600;
   margin: 36px 0 18px;
