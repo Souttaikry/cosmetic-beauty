@@ -11,7 +11,7 @@ async function connectDB() {
   if (mongoose.connection.readyState === 1) return mongoose.connection;
 
   if (!connectionPromise || mongoose.connection.readyState === 0) {
-    connectionPromise = mongoose.connect(uri).catch((err) => {
+    connectionPromise = mongoose.connect(uri, { dbName: "stockdb" }).catch((err) => {
       connectionPromise = null;
       throw err;
     });
