@@ -48,6 +48,7 @@ const PORT = process.env.PORT || 5000;
 // customer wait on the database connection before the page even opens.
 app.listen(PORT, async () => {
   console.log(`Server running on http://localhost:${PORT}`);
+  if (process.env.VERCEL) return;
   const open = (await import("open")).default;
   open(`http://localhost:${PORT}/customer.html`);
 });
