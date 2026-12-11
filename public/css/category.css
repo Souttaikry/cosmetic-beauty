@@ -186,3 +186,41 @@
   opacity: 0.75;
   margin-top: 10px;
 }
+
+
+/* Welcome popup */
+.promo-backdrop {
+  position: fixed; inset: 0; background: rgba(52,33,42,0.5);
+  display: none; align-items: center; justify-content: center;
+  z-index: 150; padding: 20px;
+}
+.promo-backdrop.show { display: flex; }
+.promo-modal {
+  position: relative; background: var(--shop-panel);
+  border: 1px solid var(--shop-line); border-radius: var(--shop-radius);
+  padding: 40px 34px 32px; max-width: 420px; width: 100%;
+  text-align: center; box-shadow: 0 20px 60px rgba(52,33,42,0.25);
+  animation: promoPop 0.35s ease;
+}
+.promo-modal h2 {
+  font-family: var(--font-display); font-size: 30px;
+  color: var(--shop-ink); margin: 10px 0 12px;
+}
+.promo-modal p {
+  font-family: var(--font-shop-body); color: var(--shop-muted);
+  font-size: 14px; line-height: 1.6; margin-bottom: 22px;
+}
+.promo-tag {
+  display: inline-block; background: var(--shop-badge-bg);
+  color: var(--shop-pink); font-size: 12px; font-weight: 600;
+  padding: 5px 14px; border-radius: 30px; letter-spacing: 0.04em;
+}
+.promo-close {
+  position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+  border: none; border-radius: 50%; background: var(--shop-badge-bg);
+  color: var(--shop-ink); cursor: pointer; font-size: 14px;
+}
+@keyframes promoPop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}

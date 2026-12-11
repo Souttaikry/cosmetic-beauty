@@ -793,3 +793,24 @@ async function init() {
   renderCart();
 }
 init();
+
+
+// Welcome popup — shows once per browser session
+(function () {
+  const backdrop = document.getElementById("promoBackdrop");
+  if (!backdrop) return;
+
+  const close = () => backdrop.classList.remove("show");
+
+  if (!sessionStorage.getItem("promoSeen")) {
+    setTimeout(() => {
+      backdrop.classList.add("show");
+      sessionStorage.setItem("promoSeen", "1");
+    }, 1500);
+  }
+
+  document.getElementById("promoClose").onclick = close;
+  document.getElementById("promoShopBtn").onclick = close;
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+})();

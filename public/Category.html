@@ -22,6 +22,18 @@
     <a data-view="/contact.html" href="/contact.html">CONTACT US</a>
     <a data-view="/about.html" href="/about.html">ABOUT US</a>
   </nav>
+  <div class="shop-toast" id="toast"></div>
+
+  <!-- Welcome popup -->
+  <div class="promo-backdrop" id="promoBackdrop">
+    <div class="promo-modal">
+      <button class="promo-close" id="promoClose" aria-label="Close">✕</button>
+      <div class="promo-tag">✨ Welcome offer</div>
+      <h2>Get 10% off your first order</h2>
+      <p>ទទួលបានការបញ្ចុះតម្លៃ ១០% សម្រាប់ការបញ្ជាទិញលើកដំបូងរបស់អ្នក។</p>
+      <button class="shop-btn" id="promoShopBtn" style="width:auto; padding:12px 28px;">Shop now</button>
+    </div>
+  </div>
   <div class="shop-actions">
     <button class="icon-circle" id="searchToggle" title="Search" onclick="window.location.href='/customer.html'">🔍</button>
     <button class="icon-circle" id="cartToggle" title="Cart" onclick="window.location.href='/customer.html'">
@@ -155,6 +167,6 @@
 
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 </script>
-
+ <script></script>
 </body>
 </html>
