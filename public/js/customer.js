@@ -736,18 +736,25 @@ async function placeOrder() {
 
 /* ---------- Data loading ---------- */
 async function loadProducts() {
+  let products;
   try {
-    const [products, summary] = await Promise.all([
-      apiFetch("/api/products"),
-      apiFetch("/api/reviews/summary"),
-    ]);
-    allProducts = products;
-    ratingSummary = summary;
-    renderCategories();
-    renderAllSections();
+    products = await apiFetch("/api/products");
   } catch (err) {
     toast(err.message, true);
+    return;
   }
+
+  allProducts = products;
+  ratingSummary = {};
+  try {
+    ratingSummary = await apiFetch("/api/reviews/summary");
+  } catch (err) {
+    console.error("Could not load review ratings:", err);
+    toast("Products loaded, but ratings could not be loaded.", true);
+  }
+
+  renderCategories();
+  renderAllSections();
 }
 
 async function loadOrders() {
