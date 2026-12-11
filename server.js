@@ -21,6 +21,16 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/images", express.static(path.join(__dirname, "images")));
 
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("MongoDB connection failed:", err.message);
+    res.status(503).json({ message: "Database unavailable. Check the MongoDB configuration and network access." });
+  }
+});
+
 // API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
