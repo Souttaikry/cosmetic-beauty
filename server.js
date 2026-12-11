@@ -32,6 +32,10 @@ app.use("/api/purchase-orders", purchaseOrderRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/invoices", invoiceRoutes);
 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
 // Fallback: send customer page for unknown routes so the app works as SPA-ish
 app.get("*", (req, res, next) => {
   if (req.path.startsWith("/api/")) return next();
