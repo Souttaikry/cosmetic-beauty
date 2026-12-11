@@ -9,6 +9,7 @@
     "seed": "node scripts/seedAdmin.js"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "axios": "^1.18.1",
     "bakong-khqr": "^1.0.20",
     "bcryptjs": "^2.4.3",
